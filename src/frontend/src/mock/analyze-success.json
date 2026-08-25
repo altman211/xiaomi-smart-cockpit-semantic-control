@@ -1,0 +1,47 @@
+{
+  "request_id": "req-mock",
+  "original_command": "把主驾车窗留条缝，座椅加热调到2档，再把空调调到22度",
+  "tasks": [
+    {
+      "task_id": "task-01",
+      "target": "DRIVER_WINDOW",
+      "action": "OPEN",
+      "value": 10,
+      "unit": "PERCENT",
+      "order": 1,
+      "ambiguous": true,
+      "conflict": false,
+      "decision": "REQUIRE_CONFIRMATION",
+      "reason": "模糊表达映射为打开10%，需要用户确认",
+      "matched_rule": "AMBIG-REQUIRE-CONFIRMATION"
+    },
+    {
+      "task_id": "task-02",
+      "target": "SEAT_HEATER",
+      "action": "SET_LEVEL",
+      "value": 2,
+      "unit": "LEVEL",
+      "order": 2,
+      "ambiguous": false,
+      "conflict": false,
+      "decision": "EXECUTE",
+      "reason": "权限和参数检查通过",
+      "matched_rule": "RULE-EXECUTE"
+    },
+    {
+      "task_id": "task-03",
+      "target": "CLIMATE",
+      "action": "SET_TEMPERATURE",
+      "value": 22,
+      "unit": "CELSIUS",
+      "order": 3,
+      "ambiguous": false,
+      "conflict": false,
+      "decision": "EXECUTE",
+      "reason": "权限和参数检查通过",
+      "matched_rule": "RULE-EXECUTE"
+    }
+  ],
+  "requires_confirmation": true,
+  "status": "WAITING_CONFIRMATION"
+}

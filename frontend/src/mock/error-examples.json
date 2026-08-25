@@ -1,0 +1,84 @@
+{
+  "_description": "所有错误码示例，覆盖接口约定 §8.1",
+  "examples": {
+    "INVALID_REQUEST": {
+      "status": "ERROR",
+      "error_code": "INVALID_REQUEST",
+      "message": "请求缺少必填字段 command",
+      "details": {
+        "missing_fields": [
+          "command"
+        ]
+      }
+    },
+    "EMPTY_COMMAND": {
+      "status": "ERROR",
+      "error_code": "EMPTY_COMMAND",
+      "message": "指令内容为空，请输入座舱控制指令"
+    },
+    "TOO_MANY_TASKS": {
+      "status": "ERROR",
+      "error_code": "TOO_MANY_TASKS",
+      "message": "指令包含超过5个任务，请拆分指令后重试",
+      "details": {
+        "task_count": 6
+      }
+    },
+    "UNSUPPORTED_TARGET": {
+      "status": "ERROR",
+      "error_code": "UNSUPPORTED_TARGET",
+      "message": "AI 输出包含不支持的控制对象：sunroof",
+      "details": {
+        "unsupported_target": "sunroof",
+        "task_index": 2
+      }
+    },
+    "INVALID_AI_OUTPUT": {
+      "status": "ERROR",
+      "error_code": "INVALID_AI_OUTPUT",
+      "message": "AI 输出缺少 target 字段",
+      "details": {
+        "task_index": 0,
+        "missing_fields": [
+          "target"
+        ]
+      }
+    },
+    "REQUEST_NOT_FOUND": {
+      "status": "ERROR",
+      "error_code": "REQUEST_NOT_FOUND",
+      "message": "request_id 不存在：req-999",
+      "details": {
+        "request_id": "req-999"
+      }
+    },
+    "CONFIRMATION_REQUIRED": {
+      "status": "ERROR",
+      "error_code": "CONFIRMATION_REQUIRED",
+      "message": "存在待确认任务，请先完成确认后再提交执行",
+      "details": {
+        "pending_tasks": [
+          "task-01"
+        ]
+      }
+    },
+    "INVALID_PARAMETER": {
+      "status": "ERROR",
+      "error_code": "INVALID_PARAMETER",
+      "message": "参数超出范围：座椅加热档位 5 超出上限 3",
+      "details": {
+        "target": "SEAT_HEATER",
+        "value": 5,
+        "valid_range": [
+          0,
+          3
+        ]
+      }
+    },
+    "INTERNAL_ERROR": {
+      "status": "ERROR",
+      "error_code": "INTERNAL_ERROR",
+      "message": "服务端内部错误，请稍后重试"
+    }
+  }
+}

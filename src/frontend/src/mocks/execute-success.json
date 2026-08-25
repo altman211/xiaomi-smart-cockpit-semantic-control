@@ -1,0 +1,20 @@
+{
+  "request_id": "req-mock",
+  "status": "COMPLETED",
+  "results": [
+    {
+      "task_id": "task-01",
+      "final_status": "EXECUTE",
+      "reason": "用户已确认，模拟执行成功",
+      "matched_rule": "CONFIRMATION-USER-ACCEPT"
+    }
+  ],
+  "summary": {
+    "total": 1,
+    "success": 1,
+    "rejected": 0,
+    "failed": 0,
+    "confirmation_required": 0
+  },
+  "process_log": []
+}

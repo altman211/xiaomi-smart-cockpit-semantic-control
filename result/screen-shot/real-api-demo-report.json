@@ -1,0 +1,118 @@
+{
+  "frontend_url": "http://localhost:5173/",
+  "backend_url": "http://127.0.0.1:8000",
+  "screenshot_dir": "D:\\hh\\day5\\huanghua-task\\evidence\\screen-shot",
+  "cases": [
+    {
+      "case_id": "DEMO-01",
+      "title": "真实 LLM 正常三任务",
+      "command": "把主驾车窗打开10%，座椅加热调到2档，再把空调调到22度",
+      "action_taken": "execute",
+      "screenshot": "D:\\hh\\day5\\huanghua-task\\evidence\\screen-shot\\demo-01-real-api-three-tasks.png",
+      "contains_cancelled": false,
+      "observed_keywords": {
+        "task-01": true,
+        "REQUIRE_CONFIRMATION": false,
+        "EXECUTE": true,
+        "REJECT": false,
+        "FAILED": false,
+        "SPEED-WINDOW-HIGH-GT-10": false,
+        "PRECHECK": false,
+        "FAULT-KNOWN-SEAT_HEATER": false,
+        "process_log": true
+      },
+      "body_excerpt": "AI 智能座舱语音任务编排与安全确认系统\n检查服务端\n自然语言指令\n分析指令\n用户身份\n车主\n车速数据可用\n车速 (km/h)\n当前空调温度 (°C)\n设备故障\n主驾车窗故障\n座椅加热故障\n空调故障\n预设案例\n正常主路径\n模糊参数\n权限失败\n高速 10%\n执行器故障\n无车速数据\n空调调低一点\n结构化任务\ntask-01\n可执行\n主驾车窗\n打开 10%\nRULE-EXECUTE\n权限、参数和安全检查通过\ntask-02\n可执行\n座椅加热\n设置档位 2档\nRULE-EXECUTE\n权限、参数和安全检查通过\ntask-03\n可执行\n空调温度\n设置温度 22°C\nRULE-EXECUTE\n权限、参数和安全检查通过\n执行任务\n执行结果\ntask-01\n执行成功\nRULE-EXECUTE\n模拟执行成功\ntask-02\n执行成功\nRULE-EXECUTE\n模拟执行成功\ntask-03\n执行成功\nRULE-EXECUTE\n模拟执行成功\n总计: 3\n成功: 3\n拒绝: 0\n失败: 0\n待确认: 0\n过程记录\nanalyze.request_received\n{\n  \"command\": \"把主驾车窗打开10%，座椅加热调到2档，再把空调调到22度\"\n}\nanalyze.tasks_created\n{\n  \"task_ids\": [\n    \"task-01\",\n    \"task-02\",\n    \"task-03\"\n  ]\n}\nanalyze.initial_decisions\n{\n  \"decisions\": [\n    {\n      \"task_id\": \"task-01\",\n      \"decision\": \"EXECUTE\",\n      \"reason\": \"权限、参数和安全检查通过\",\n      \"matched_rule\": \"RULE-EXECUTE\"\n    },\n    {\n      \"task_id\": \"task-02\",\n      \"decision\": \"EXECUTE\",\n      \"reason\": \"权限、参数和安全检查通过\",\n      \"matched_rule\": \"RULE-EXECUTE\"\n    },\n    {\n      \"task_id\": \"task-03\",\n      \"decision\": \"EXECUTE\",\n      \"reason\": \"权限、参数和安全检查通过\",\n      \"matched_rule\": \"RULE-EXECUTE\"\n    }\n  ]\n}\nexecute.confirmations_received\n{\n  \"confirmations\": []\n}\nexecute.latest_vehicle_state\n{\n  \"vehicle_state\": {\n    \"speed_kmh\": 30,\n    \"current_climate_temperature\": 24\n  }\n}\nexecute.final_results\n{\n  \"results\": [\n    {\n      \"task_id\": \"task-01\",\n      \"final_status\": \"EXECUTE\",\n      \"reason\": \"模拟执行成功\",\n      \"matched_rule\": \"RULE-EXECUTE\"\n    },\n    {\n      \"task_id\": \"task-02\",\n      \"final_status\": \"EXECUTE\",\n      \"reason\": \"模拟执行成功\",\n      \"matched_rule\": \"RULE-EXECUTE\"\n    },\n    {\n      \"task_id\": \"task-03\",\n      \"final_status\": \"EXECUTE\",\n      \"reason\": \"模拟执行成功\",\n      \"matched_rule\": \"RULE-EXECUTE\"\n    }\n  ]\n}"
+    },
+    {
+      "case_id": "DEMO-02",
+      "title": "模糊表达和用户确认",
+      "command": "把主驾车窗留条缝",
+      "action_taken": "submit_confirmations",
+      "screenshot": "D:\\hh\\day5\\huanghua-task\\evidence\\screen-shot\\demo-02-real-api-fuzzy-confirm.png",
+      "contains_cancelled": false,
+      "observed_keywords": {
+        "task-01": true,
+        "REQUIRE_CONFIRMATION": true,
+        "EXECUTE": true,
+        "REJECT": false,
+        "FAILED": false,
+        "SPEED-WINDOW-HIGH-GT-10": false,
+        "PRECHECK": false,
+        "FAULT-KNOWN-SEAT_HEATER": false,
+        "process_log": true
+      },
+      "body_excerpt": "AI 智能座舱语音任务编排与安全确认系统\n检查服务端\n自然语言指令\n分析指令\n用户身份\n车主\n车速数据可用\n车速 (km/h)\n当前空调温度 (°C)\n设备故障\n主驾车窗故障\n座椅加热故障\n空调故障\n预设案例\n正常主路径\n模糊参数\n权限失败\n高速 10%\n执行器故障\n无车速数据\n空调调低一点\n结构化任务\ntask-01\n需确认\n主驾车窗\n打开 10%\n模糊表达\nAMBIG-REQUIRE-CONFIRMATION\n任务来自模糊表达，需要用户确认\n确认\n取消\n提交确认并执行\n执行结果\ntask-01\n执行成功\nCONFIRMATION-USER-ACCEPT\n用户已确认，模拟执行成功\n总计: 1\n成功: 1\n拒绝: 0\n失败: 0\n待确认: 0\n过程记录\nanalyze.request_received\n{\n  \"command\": \"把主驾车窗留条缝\"\n}\nanalyze.tasks_created\n{\n  \"task_ids\": [\n    \"task-01\"\n  ]\n}\nanalyze.initial_decisions\n{\n  \"decisions\": [\n    {\n      \"task_id\": \"task-01\",\n      \"decision\": \"REQUIRE_CONFIRMATION\",\n      \"reason\": \"任务来自模糊表达，需要用户确认\",\n      \"matched_rule\": \"AMBIG-REQUIRE-CONFIRMATION\"\n    }\n  ]\n}\nexecute.confirmations_received\n{\n  \"confirmations\": [\n    {\n      \"task_id\": \"task-01\",\n      \"confirmed\": true\n    }\n  ]\n}\nexecute.latest_vehicle_state\n{\n  \"vehicle_state\": {\n    \"speed_kmh\": 30,\n    \"current_climate_temperature\": 24\n  }\n}\nexecute.final_results\n{\n  \"results\": [\n    {\n      \"task_id\": \"task-01\",\n      \"final_status\": \"EXECUTE\",\n      \"reason\": \"用户已确认，模拟执行成功\",\n      \"matched_rule\": \"CONFIRMATION-USER-ACCEPT\"\n    }\n  ]\n}"
+    },
+    {
+      "case_id": "DEMO-03",
+      "title": "高速安全边界 11% 拒绝",
+      "command": "把主驾车窗打开11%",
+      "action_taken": "analyze_only",
+      "screenshot": "D:\\hh\\day5\\huanghua-task\\evidence\\screen-shot\\demo-03-real-api-high-speed-11-reject.png",
+      "contains_cancelled": false,
+      "observed_keywords": {
+        "task-01": true,
+        "REQUIRE_CONFIRMATION": false,
+        "EXECUTE": false,
+        "REJECT": false,
+        "FAILED": false,
+        "SPEED-WINDOW-HIGH-GT-10": true,
+        "PRECHECK": false,
+        "FAULT-KNOWN-SEAT_HEATER": false,
+        "process_log": false
+      },
+      "body_excerpt": "AI 智能座舱语音任务编排与安全确认系统\n检查服务端\n自然语言指令\n分析指令\n用户身份\n车主\n车速数据可用\n车速 (km/h)\n当前空调温度 (°C)\n设备故障\n主驾车窗故障\n座椅加热故障\n空调故障\n预设案例\n正常主路径\n模糊参数\n权限失败\n高速 10%\n执行器故障\n无车速数据\n空调调低一点\n结构化任务\ntask-01\n拒绝\n主驾车窗\n打开 11%\nSPEED-WINDOW-HIGH-GT-10\n高速状态下主驾车窗打开超过 10%\n执行任务"
+    },
+    {
+      "case_id": "DEMO-04",
+      "title": "执行前状态变化复查",
+      "command": "把主驾车窗打开20%",
+      "action_taken": "execute",
+      "screenshot": "D:\\hh\\day5\\huanghua-task\\evidence\\screen-shot\\demo-04-real-api-precheck-speed-change.png",
+      "contains_cancelled": false,
+      "observed_keywords": {
+        "task-01": true,
+        "REQUIRE_CONFIRMATION": false,
+        "EXECUTE": true,
+        "REJECT": true,
+        "FAILED": false,
+        "SPEED-WINDOW-HIGH-GT-10": true,
+        "PRECHECK": false,
+        "FAULT-KNOWN-SEAT_HEATER": false,
+        "process_log": true
+      },
+      "body_excerpt": "AI 智能座舱语音任务编排与安全确认系统\n检查服务端\n自然语言指令\n分析指令\n用户身份\n车主\n车速数据可用\n车速 (km/h)\n当前空调温度 (°C)\n设备故障\n主驾车窗故障\n座椅加热故障\n空调故障\n预设案例\n正常主路径\n模糊参数\n权限失败\n高速 10%\n执行器故障\n无车速数据\n空调调低一点\n结构化任务\ntask-01\n可执行\n主驾车窗\n打开 20%\nRULE-EXECUTE\n权限、参数和安全检查通过\n执行任务\n执行结果\ntask-01\n已拒绝\nSPEED-WINDOW-HIGH-GT-10\n高速状态下主驾车窗打开超过 10%\n总计: 1\n成功: 0\n拒绝: 1\n失败: 0\n待确认: 0\n过程记录\nanalyze.request_received\n{\n  \"command\": \"把主驾车窗打开20%\"\n}\nanalyze.tasks_created\n{\n  \"task_ids\": [\n    \"task-01\"\n  ]\n}\nanalyze.initial_decisions\n{\n  \"decisions\": [\n    {\n      \"task_id\": \"task-01\",\n      \"decision\": \"EXECUTE\",\n      \"reason\": \"权限、参数和安全检查通过\",\n      \"matched_rule\": \"RULE-EXECUTE\"\n    }\n  ]\n}\nexecute.confirmations_received\n{\n  \"confirmations\": []\n}\nexecute.latest_vehicle_state\n{\n  \"vehicle_state\": {\n    \"speed_kmh\": 65,\n    \"current_climate_temperature\": 24\n  }\n}\nexecute.final_results\n{\n  \"results\": [\n    {\n      \"task_id\": \"task-01\",\n      \"final_status\": \"REJECT\",\n      \"reason\": \"高速状态下主驾车窗打开超过 10%\",\n      \"matched_rule\": \"SPEED-WINDOW-HIGH-GT-10\"\n    }\n  ]\n}"
+    },
+    {
+      "case_id": "DEMO-05",
+      "title": "设备故障和部分成功",
+      "command": "把座椅加热调到2档，再把空调调到22度",
+      "action_taken": "execute",
+      "screenshot": "D:\\hh\\day5\\huanghua-task\\evidence\\screen-shot\\demo-05-real-api-device-fault-partial-success.png",
+      "contains_cancelled": false,
+      "observed_keywords": {
+        "task-01": true,
+        "REQUIRE_CONFIRMATION": false,
+        "EXECUTE": true,
+        "REJECT": false,
+        "FAILED": true,
+        "SPEED-WINDOW-HIGH-GT-10": false,
+        "PRECHECK": false,
+        "FAULT-KNOWN-SEAT_HEATER": true,
+        "process_log": true
+      },
+      "body_excerpt": "AI 智能座舱语音任务编排与安全确认系统\n检查服务端\n自然语言指令\n分析指令\n用户身份\n车主\n车速数据可用\n车速 (km/h)\n当前空调温度 (°C)\n设备故障\n主驾车窗故障\n座椅加热故障\n空调故障\n预设案例\n正常主路径\n模糊参数\n权限失败\n高速 10%\n执行器故障\n无车速数据\n空调调低一点\n结构化任务\ntask-01\n失败\n座椅加热\n设置档位 2档\nFAULT-KNOWN-SEAT_HEATER\n设备存在已知故障\ntask-02\n可执行\n空调温度\n设置温度 22°C\nRULE-EXECUTE\n权限、参数和安全检查通过\n执行任务\n执行结果\ntask-01\n执行失败\nFAULT-KNOWN-SEAT_HEATER\n设备存在已知故障\ntask-02\n执行成功\nRULE-EXECUTE\n模拟执行成功\n总计: 2\n成功: 1\n拒绝: 0\n失败: 1\n待确认: 0\n过程记录\nanalyze.request_received\n{\n  \"command\": \"把座椅加热调到2档，再把空调调到22度\"\n}\nanalyze.tasks_created\n{\n  \"task_ids\": [\n    \"task-01\",\n    \"task-02\"\n  ]\n}\nanalyze.initial_decisions\n{\n  \"decisions\": [\n    {\n      \"task_id\": \"task-01\",\n      \"decision\": \"FAILED\",\n      \"reason\": \"设备存在已知故障\",\n      \"matched_rule\": \"FAULT-KNOWN-SEAT_HEATER\"\n    },\n    {\n      \"task_id\": \"task-02\",\n      \"decision\": \"EXECUTE\",\n      \"reason\": \"权限、参数和安全检查通过\",\n      \"matched_rule\": \"RULE-EXECUTE\"\n    }\n  ]\n}\nexecute.confirmations_received\n{\n  \"confirmations\": []\n}\nexecute.latest_vehicle_state\n{\n  \"vehicle_state\": {\n    \"speed_kmh\": 30,\n    \"current_climate_temperature\": 24\n  }\n}\nexecute.final_results\n{\n  \"results\": [\n    {\n      \"task_id\": \"task-01\",\n      \"final_status\": \"FAILED\",\n      \"reason\": \"设备存在已知故障\",\n      \"matched_rule\": \"FAULT-KNOWN-SEAT_HEATER\"\n    },\n    {\n      \"task_id\": \"task-02\",\n      \"final_status\": \"EXECUTE\",\n      \"reason\": \"模拟执行成功\",\n      \"matched_rule\": \"RULE-EXECUTE\"\n    }\n  ]\n}"
+    }
+  ],
+  "summary": {
+    "total": 5,
+    "cancelled_seen": false,
+    "screenshots": [
+      "demo-01-real-api-three-tasks.png",
+      "demo-02-real-api-fuzzy-confirm.png",
+      "demo-03-real-api-high-speed-11-reject.png",
+      "demo-04-real-api-precheck-speed-change.png",
+      "demo-05-real-api-device-fault-partial-success.png"
+    ]
+  }
+}

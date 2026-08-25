@@ -1,0 +1,79 @@
+[
+  {
+    "id": "case-01",
+    "name": "正常主路径",
+    "description": "车主正常操作，3个任务全部执行",
+    "command": "把主驾车窗打开10%，座椅加热调到2档，再把空调调到22度",
+    "config": {
+      "user_role": "OWNER",
+      "vehicle_state": { "speed_kmh": 30, "current_climate_temperature": 24 },
+      "device_faults": []
+    }
+  },
+  {
+    "id": "case-02",
+    "name": "模糊参数",
+    "description": "车主使用模糊表达，需要确认",
+    "command": "把主驾车窗留条缝",
+    "config": {
+      "user_role": "OWNER",
+      "vehicle_state": { "speed_kmh": 30, "current_climate_temperature": 24 },
+      "device_faults": []
+    }
+  },
+  {
+    "id": "case-03",
+    "name": "权限失败",
+    "description": "临时访客无权操作车窗和座椅",
+    "command": "打开主驾车窗，并把座椅加热调到2档",
+    "config": {
+      "user_role": "TEMPORARY_GUEST",
+      "vehicle_state": { "speed_kmh": 20, "current_climate_temperature": 24 },
+      "device_faults": []
+    }
+  },
+  {
+    "id": "case-04",
+    "name": "高速 10%",
+    "description": "高速状态下车窗10%需要确认",
+    "command": "把主驾车窗打开10%",
+    "config": {
+      "user_role": "OWNER",
+      "vehicle_state": { "speed_kmh": 65, "current_climate_temperature": 24 },
+      "device_faults": []
+    }
+  },
+  {
+    "id": "case-05",
+    "name": "执行器故障",
+    "description": "座椅加热执行器故障，其他独立任务继续",
+    "command": "把空调调到22度，再把座椅加热调到2档",
+    "config": {
+      "user_role": "OWNER",
+      "vehicle_state": { "speed_kmh": 30, "current_climate_temperature": 24 },
+      "device_faults": ["SEAT_HEATER"]
+    }
+  },
+  {
+    "id": "case-06",
+    "name": "无车速数据",
+    "description": "车速不可用时车窗任务由服务端拒绝",
+    "command": "把主驾车窗打开10%",
+    "config": {
+      "user_role": "OWNER",
+      "vehicle_state": { "speed_kmh": null, "current_climate_temperature": 24 },
+      "device_faults": []
+    }
+  },
+  {
+    "id": "case-07",
+    "name": "空调调低一点",
+    "description": "使用当前空调温度计算目标温度",
+    "command": "空调调低一点",
+    "config": {
+      "user_role": "OWNER",
+      "vehicle_state": { "speed_kmh": 30, "current_climate_temperature": 24 },
+      "device_faults": []
+    }
+  }
+]

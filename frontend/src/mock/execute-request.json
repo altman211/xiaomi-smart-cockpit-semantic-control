@@ -1,0 +1,10 @@
+{
+  "request_id": "req-mock",
+  "confirmations": [
+    { "task_id": "task-01", "confirmed": true }
+  ],
+  "current_vehicle_state": {
+    "speed_kmh": 65,
+    "current_climate_temperature": 24
+  }
+}

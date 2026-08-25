@@ -1,0 +1,9 @@
+{
+  "command": "把主驾车窗留条缝，座椅加热调到2档，再把空调调到22度",
+  "user_role": "OWNER",
+  "vehicle_state": {
+    "speed_kmh": 30,
+    "current_climate_temperature": 24
+  },
+  "device_faults": []
+}

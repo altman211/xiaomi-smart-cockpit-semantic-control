@@ -1,0 +1,21 @@
+{
+  "request_id": "req-mock",
+  "original_command": "把主驾车窗留条缝",
+  "tasks": [
+    {
+      "task_id": "task-01",
+      "target": "DRIVER_WINDOW",
+      "action": "OPEN",
+      "value": 10,
+      "unit": "PERCENT",
+      "order": 1,
+      "ambiguous": true,
+      "conflict": false,
+      "decision": "REQUIRE_CONFIRMATION",
+      "reason": "任务来自模糊表达，需要用户确认",
+      "matched_rule": "AMBIG-REQUIRE-CONFIRMATION"
+    }
+  ],
+  "requires_confirmation": true,
+  "status": "WAITING_CONFIRMATION"
+}

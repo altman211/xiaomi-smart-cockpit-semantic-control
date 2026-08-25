@@ -1,0 +1,39 @@
+{
+  "request_id": "req-mock",
+  "status": "COMPLETED",
+  "results": [
+    {
+      "task_id": "task-01",
+      "final_status": "EXECUTE",
+      "reason": "用户已确认，模拟执行成功",
+      "matched_rule": "CONFIRMATION-USER-ACCEPT"
+    },
+    {
+      "task_id": "task-02",
+      "final_status": "EXECUTE",
+      "reason": "座椅加热已模拟执行：设置为2档",
+      "matched_rule": "RULE-EXECUTE"
+    },
+    {
+      "task_id": "task-03",
+      "final_status": "EXECUTE",
+      "reason": "空调温度已模拟执行：设置为22°C",
+      "matched_rule": "RULE-EXECUTE"
+    }
+  ],
+  "summary": {
+    "total": 3,
+    "success": 3,
+    "rejected": 0,
+    "failed": 0,
+    "confirmation_required": 0
+  },
+  "process_log": [
+    { "step": "analyze.request_received", "data": { "command": "把主驾车窗留条缝，座椅加热调到2档，再把空调调到22度" } },
+    { "step": "analyze.tasks_created", "data": { "count": 3 } },
+    { "step": "analyze.initial_decisions", "data": { "requires_confirmation": true } },
+    { "step": "execute.confirmations_received", "data": { "task-01": true } },
+    { "step": "execute.latest_vehicle_state", "data": { "speed_kmh": 65, "current_climate_temperature": 24 } },
+    { "step": "execute.final_results", "data": { "success": 3 } }
+  ]
+}

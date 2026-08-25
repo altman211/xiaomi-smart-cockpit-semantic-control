@@ -1,0 +1,8 @@
+{
+  "status": "ERROR",
+  "error_code": "TOO_MANY_TASKS",
+  "message": "指令包含超过5个任务，请拆分指令后重试",
+  "details": {
+    "task_count": 6
+  }
+}
