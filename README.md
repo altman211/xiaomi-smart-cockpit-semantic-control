@@ -2,9 +2,9 @@
 
 ## 项目说明
 
-本项目由本人主导完成，当前仓库按个人项目交付版本整理。仓库中的过程性材料用于记录开发与验证过程。
+本项目按交付整理。仓库中的过程性材料用于记录开发与验证过程。
 
-## 服务端
+## 服务端      
 
 ```bash
 cd backend
@@ -29,7 +29,7 @@ python -m unittest discover -s tests -p "test_*.py"
 ## 前端
 
 ```bash
-cd frontend
+cd frontend  
 npm install
 npm run dev
 ```
